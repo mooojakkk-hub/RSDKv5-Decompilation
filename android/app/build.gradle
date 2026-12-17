@@ -3,6 +3,7 @@ apply plugin: 'com.android.application'
 def autobuildFlag = false
 def retroRevision = 3
 def retroModLoader = true
+def retroModLoaderVer = 2
 
 android {
     ndkVersion "24.0.8215888"
@@ -22,9 +23,11 @@ android {
             retroRevision = project.property("RETRO_REVISION")
         if(project.hasProperty("RETRO_MOD_LOADER"))
             retroModLoader = project.property("RETRO_MOD_LOADER").toString().toBoolean()
+        if(project.hasProperty("RETRO_MOD_LOADER_VER"))
+            retroModLoaderVer = project.property("RETRO_MOD_LOADER_VER")
         externalNativeBuild {
             cmake {
-                arguments = ["-DANDROID_STL=c++_shared", "-DPLATFORM=Android", "-DRETRO_DISABLE_PLUS=$autobuildFlag", "-DRETRO_REVISION=$retroRevision", "-DRETRO_MOD_LOADER=$retroModLoader"]
+                arguments = ["-DANDROID_STL=c++_shared", "-DPLATFORM=Android", "-DRETRO_DISABLE_PLUS=$autobuildFlag", "-DRETRO_REVISION=$retroRevision", "-DRETRO_MOD_LOADER=$retroModLoader", "-DRETRO_MOD_LOADER_VER=$retroModLoaderVer"]
             }
         }
         ndk {
