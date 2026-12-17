@@ -16,7 +16,7 @@ android {
         versionCode 100
         versionName "1.1.1"
         if(project.hasProperty("RETRO_DISABLE_PLUS"))
-            autobuildFlag = true
+            autobuildFlag = project.property("RETRO_DISABLE_PLUS").toString().toBoolean()
         if(project.hasProperty("RETRO_REVISION"))
             retroRevision = project.property("RETRO_REVISION")
         externalNativeBuild {
